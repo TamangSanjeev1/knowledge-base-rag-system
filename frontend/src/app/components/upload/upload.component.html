@@ -1,0 +1,40 @@
+<div class="upload-area"
+     [class.drag-over]="dragOver"
+     (click)="openPicker()"
+     (drop)="onDrop($event)"
+     (dragover)="onDragOver($event)"
+     (dragleave)="onDragLeave()">
+
+  <input #fileInput type="file" [accept]="acceptedTypes" (change)="onFileSelected($event)" style="display:none">
+
+  <div class="upload-inner" *ngIf="!uploading && !lastStatus">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="16 16 12 12 8 16"/>
+      <line x1="12" y1="12" x2="12" y2="21"/>
+      <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+    </svg>
+    <span>Upload document</span>
+    <small>PDF · DOCX · XLSX · TXT</small>
+  </div>
+
+  <div class="upload-inner loading" *ngIf="uploading">
+    <div class="spinner"></div>
+    <span>Uploading...</span>
+  </div>
+
+  <div class="upload-inner status success" *ngIf="lastStatus === 'success'">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span>Uploaded!</span>
+  </div>
+
+  <div class="upload-inner status error" *ngIf="lastStatus === 'error'">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <span>Upload failed</span>
+  </div>
+</div>

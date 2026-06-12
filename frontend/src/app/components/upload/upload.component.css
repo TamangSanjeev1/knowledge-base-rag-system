@@ -1,0 +1,46 @@
+.upload-area {
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 14px 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.upload-area:hover, .upload-area.drag-over {
+  border-color: var(--accent);
+  background: rgba(79,126,248,0.06);
+}
+
+.upload-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: var(--text2);
+  font-size: 13px;
+}
+
+.upload-inner svg { opacity: 0.7; }
+
+.upload-inner small {
+  font-size: 11px;
+  color: var(--text2);
+  opacity: 0.6;
+}
+
+.upload-inner.loading { color: var(--accent); }
+
+.upload-inner.status.success { color: var(--success); }
+.upload-inner.status.error   { color: var(--danger); }
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(79,126,248,0.2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: knowledge-base
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:sqlserver://localhost:1433;databaseName=knowledgebase;encrypt=false;trustServerCertificate=true}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:YourStrong!Passw0rd}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+ollama:
+  base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+  embed-model: nomic-embed-text
+  chat-model: llama3
+
+chroma:
+  base-url: ${CHROMA_BASE_URL:http://localhost:8000}
+  collection-name: knowledge_base
+
+chunking:
+  chunk-size: 500
+  chunk-overlap: 50
+
+logging:
+  level:
+    com.corp.kb: DEBUG
